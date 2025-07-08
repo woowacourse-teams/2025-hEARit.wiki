@@ -1,7 +1,7 @@
 ## 🎧 hEARit
 
 * [서비스 소개](https://github.com/woowacourse-teams/2025-hEARit/wiki)
-* [사용자 시나리오](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5B%EA%B3%B5%ED%86%B5%5D-%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
+* [사용자 시나리오](https://github.com/woowacourse-teams/2025-hEARit/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4)
 
 ## 📌 공통
 
