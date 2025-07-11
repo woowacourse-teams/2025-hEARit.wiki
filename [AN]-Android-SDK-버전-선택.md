@@ -1,14 +1,18 @@
 ## Android SDK 버전 선택 및 이유 정리
 ### minSDK
 
-- API 29 - 87.6%
-    - 폴더블 기기를 지원하기 위해서는 무조건 안드로이드 10을 사용해야 한
-    - 또한 기존 저장소 접근에 대해 EXTERNAL_STORAGE 권한을 READ and WRITE하는 것으로 스마트폰의 여러 공간을 사용할 수 있었지만, 이 버전부터는 범위 지정 저장소라는 개념을 사용한다. 할당된 저장소와 mediaStore를 통해 쓴 영상 및 이미지, 그리고 오디오 만 호출할 수 있다.
-    - 앱이 포그라운드 상황에서 권한을 요청하는 경우, 특정 권한에서 "앱 사용중에만 허용" 문구가 추가되었다.
-    - AndroidX 라이브러리를 사용하기 위해서는 compileSDK가 29로 지정되어야 한다.
+**minSDK (API 29 - Android 10)**
+
+- Android 10부터는 외부 저장소 접근이 제한되며, 앱은 MediaStore API를 통해서만 오디오, 이미지, 영상 등 필요한 미디어 파일에 제한적으로 접근할 수 있습니다.
+    
+    이러한 저장소 정책 변화는 오디오 기반 팟캐스트 앱에서 중요한 기능을 안전하게 구현하는 데 필수적인 기반이 됩니다.
+    
+- Media3(ExoPlayer)나 RoomDB 등은 Android 10 환경을 기준으로 더 나은 기능을 제공합니다.
 
 ### targetSDK
 
-- Google 스토어에 앱 업로드 최소로 요구하는 API 레벨이 있어서 해당 레벨을 맞추지 못하면 앱 심사에서 반려된다.
-- 2025년부터 신규 앱은 최소 targetSdkVersion 34 이상이 필수가 되었다.
-- 앱을 계속해서 업데이트하기 위해서는 35로 무조건 타겟팅하도록 Google 스토어에서 강제하고 있다.
+**targetSDK (API 36 - Android 16)**
+
+- Google 스토어에 앱 업로드 최소로 요구하는 API 레벨이 있어서 해당 레벨을 맞추지 못하면 앱 심사에서 반려가 됩니다.
+- [Android Developers 공식 문서에서 최신 SDK를 타겟팅하도록 권장](https://developer.android.com/google/play/requirements/target-sdk?hl=ko#why-target)합니다.
+    - 최신 API 수준을 타겟팅하도록 앱을 구성하면 사용자가 이러한 개선사항의 혜택을 받을 수 있으며, 이전 Android 버전에서도 계속해서 앱을 실행할 수 있다. 최신 API 수준을 타겟팅하면 앱에서 플랫폼의 [최신 기능](https://developer.android.com/google/play/requirements/target-sdk?hl=ko#modernize)을 활용해 사용자 환경을 개선할 수 있습니다.
