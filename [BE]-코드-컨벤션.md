@@ -1,7 +1,7 @@
 ## 1. 스타일 파일
 
 
-인텔리제이 `Code Style - Java - Schema`에서 WootecoSytle 적용하여 일괄적으로 크드 스타일을 맞춘다.
+인텔리제이 `Code Style - Java - Schema`에서 WootecoSytle 적용하여 일괄적으로 코드 스타일을 맞춘다.
 
 - 🔗 WootecoSytle: [`woowacourse-java-style`](https://github.com/woowacourse/woowacourse-docs/blob/main/styleguide/java/intellij-java-wooteco-style.xml)
 
