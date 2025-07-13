@@ -153,7 +153,7 @@
 
 ### Service
 
-- service - h2 fake repository 통합 테스트한다.
+- service - h2 repository 통합 테스트한다.
 
 ### Repository
 
