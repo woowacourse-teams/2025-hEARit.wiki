@@ -1,27 +1,25 @@
 ## 1. 스타일 파일
 
-
 인텔리제이 `Code Style - Java - Schema`에서 WootecoSytle 적용하여 일괄적으로 코드 스타일을 맞춘다.
 
 - 🔗 WootecoSytle: [`woowacourse-java-style`](https://github.com/woowacourse/woowacourse-docs/blob/main/styleguide/java/intellij-java-wooteco-style.xml)
 
 ## 2. 프로젝트 패키지 구조
 
-
-패키지 구조는 계층형 아키텍처(Layered Architecture)를 기반으로 하면서, 도메인 중심 패키지 구조를 반영한 형태를 적용한다.
+패키지 구조는 계층형 아키텍처(Layered Architecture)를 기반한다.
+아래의 패키지 구조를 선택한 이유는 역할 기반으로 명확히 구분해 애매한 위치의 클래스들이 생기는 것을 방지하고, 패키지 선택의 혼동을 줄여 협업 시 일관성과 유지보수성을 높이고자 했다.
 
 ```
 └── com.example.project
     ├── presentation        // Controller 등 API 요청 처리
     ├── application         // Service 등 비즈니스 로직
-    ├── domain              // 도메인 모델, 엔티티
+    ├── domain              // Entity, VO
     ├── infrastructure      // JPA Repository, 외부 연동
     ├── common              // 공통 설정, 예외 처리
     └── dto                 // 전체 계층에서 공용 사용하는 DTO
 ```
 
 ## 3. 공통 스타일 가이드
-
 
 ### 네이밍 스타일
 
@@ -43,13 +41,12 @@
     - List ids
 - 의도가 드러난다면 되도록 짧은 이름을 선택한다.
     - retreiveUser() `X` / getUser() `O`
-- 함수의 부수효과를 설명한다.
-    - 위 함수의 경우 단순히 order 만 가져오는 것이 아니라, 없으면 생성해서 리턴
-    - 따라서 getOrder() `X` / getOrCreateOrder() `O`
+- 함수는 하나의 역할을 수행한다. 단, 부수효과가 있는 함수라면 메서드명으로 나타낸다.
+    - 장기말을 움직여서 말을 죽일 때, move() `X` / moveAndKill() `O`
 
 ### 메서드 네이밍 가이드
 
-- 객체를 조회하는 함수는 JPA Repository의 네이밍 방식(findXXX)을, Service 단에서는 되도록 getXXX를 사용한다. 또한 리소스를 읽는 경우에는 readXXX을 사용한다.
+- 객체를 조회하는 함수는 일관성을 위해 JPA Repository의 네이밍 방식(findXXX)을, Service 단에서는 되도록 getXXX를 사용한다. 또한 리소스를 읽는 경우에는 readXXX을 사용한다.
 
 | 구분 | 의미 | 상황 | 예시 | 특징 |
 | --- | --- | --- | --- | --- |
@@ -66,11 +63,14 @@
 | 등록 | createXXX | addXXX |
 | 수정 | updateXXX | modifyXXX |
 | 삭제 | deleteXXX | removeXXX |
+
 - 정적 펙터리 메서드명 가이드는 다음을 따른다.
     - from : 파라미터의 개수가 1개일 경우 사용
     - of : 파라미터의 개수가 2개 이상일 경우 사용
 
 ### 메서드 작성 순서
+
+주로 사용되는 조회 쿼리를 상단에 표시하고, 데이터 조작하는 명령은 다음 순서로 정렬한다.
 
 - RCUD (read → create → update → delete 순)
     
@@ -89,9 +89,8 @@
         }
     }
     ```
-    
 
-### **접근제어자 순서**
+### 접근제어자 순서
 
 - static → public → private 순으로 작성한다.
 - public 메서드 아래에 관련 private 메서드 바로 위치한다.
@@ -109,23 +108,20 @@
 
 ## 4. Controller
 
-
-- ResponseEntity를 사용한다.
-    - 반환하는 상태코드를 쉽게 알기 위해
+- ResponseEntity를 다음과 같은 이유로 사용한다.
+    - 반환하는 상태코드를 메서드 안에서 쉽게 알기 위해
     - 통일성을 위해
-    - 헤더설정 / URI 설정 편의성
 
 ## 5. Domain
 
-
-- equals & toString & hashcode
+- equals & hashcode
     - domain 및 entity에서 모두 재정의한다.
     - equals 시 id만 비교한다.
-- id는 Long 타입을 사용한다.
-- null 검사 제외
+    - equals 재정의 시 instanceof로 구현한다.
+- id는 null 의미를 추가하기 위해 Long 타입을 사용한다.
+- domain 생성자에서 null 검사와 규칙 검사를 실시한다.
 
 ## 6. DTO
-
 
 - DTO는 Controller → Service까지 전달되며, 변환은 Service에서 처리한다.
     - 예: `MemberCreateRequestDto` → `Member` 변환은 Service 내에서 처리
@@ -137,15 +133,17 @@
 
 ## 7. Lombok 사용
 
-
 | 항목 | 규칙 |
 | --- | --- |
 | 금지 어노테이션 | `@Setter`, `@Data` |
 
+- 값의 변경을 예측하기 어려우므로 무분별한 사용을 제한하고 행위 메서드로 의도를 표현한다.
+
 ## 8. 테스트
 
-
 ### Controller
+
+실제 요청을 다음과 같이 인수 테스트함으로써 신뢰도를 보장할 수 있다.
 
 - RestAssured 테스트만 작성한다.
 - 해피케이스 테스트 모두 작성(API 당 테스트)한다.
@@ -153,16 +151,19 @@
 
 ### Service
 
-- service - h2 repository 통합 테스트한다.
+service - h2 DB는 통합 테스트한다.
+
+- mocking 시 테스트가 실제 운영 코드에 의존하게 되어 리팩터링 내성이 약하기 때문에 fake db를 사용한다.
+	
 
 ### Repository
 
 - 쿼리(@Query)를 직접 작성할 시 테스트한다.
-- JpaRepository의 기본 제공 메서드나 쿼리 메서드는 테스트하지 않는다.
+- 테스트 비용을 줄이고자 JpaRepository의 기본 제공 메서드나 쿼리 메서드는 테스트하지 않는다.
 
 ### 테스트 네이밍
 
-- 테스트 이름은 displayName이다.
+- 테스트 이름은 DisplayName이다.
 - 테스트 메서드명은 영어로 간단하게 작성한다.
     - 테스트하려는 메서드명 + 상황 간단 설명한다.
     - 주먹으로 내려치기 금지한다.
@@ -173,10 +174,8 @@
 
 ## 9. API 문서화
 
-
-- 기본으로 Swagger 사용한다.
+- 개발 단계에서 변동이 잦은 API를 반영하기 위해 Swagger 사용한다.
 
 ## 10. 오류 및 예외 처리
-
 
 - 페어 프로그래밍 진행 중 작성한다.
