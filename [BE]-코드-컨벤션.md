@@ -98,13 +98,13 @@
 
 ### 어노테이션
 
-- 중요도 순대로 위에서부터 배치한다.
-- 동일 레벨의 어노테이션이 여러 개 붙는 경우, 다음 순서를 따른다.
- - 핵심 역할 정의 (@Controller, @Service)
- - 핵심 기능 설정 (@Transactional, @RequestMapping)
- - 입력값 제약 조건 (@Valid, @NotNull)
- - 생성자/생성 도우미 (@Builder, @AllArgsConstructor)
- - 문서화/테스트용 어노테이션 (@DisplayName)
+- 길이가 짧은 순서대로 위에서부터 배치한다. (피라미드)
+```
+@Test
+@DisplayName
+void testMethod() {
+}
+```
 
 ## 4. Controller
 
