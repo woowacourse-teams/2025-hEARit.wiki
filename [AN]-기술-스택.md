@@ -8,6 +8,7 @@ Network | Retrofit, OkHttp
 Serialization | Kotlinx Serialization
 Async | Coroutines
 Jetpack | ViewModel, DataBinding, Notification, ViewPager2, Media3, LiveData, RecyclerView, Navigation
+ThirdParty | Lottie, Flexbox
 LocalDB | RoomDB, DataStore
 Test | Junit5, Junit4, Espresso, AssertJ, MockK
 
@@ -162,6 +163,17 @@ Test | Junit5, Junit4, Espresso, AssertJ, MockK
 </ul>
 </li>
 </ul>
+
+### ThirdParty
+
+- Lottie
+    - 탐색 화면에서 음파가 움직이는 UI를 위해서 Lottie를 사용한다.
+    - 복잡한 벡터 애니메이션을 JSON 파일로 관리하며 성능 부담 없이 부드러운 인터랙션을 제공한다.
+    
+- Flexbox
+    - 검색 화면에서 ‘오늘 추천하는 히어릿’ 부분의 키워드를 유동적으로 배치하기 위해 사용한다.
+    - 다양한 길이의 키워드가 화면 크기에 맞춰 자동 줄바꿈되며, 중앙 정렬된다.
+
 <h3>LocalDB</h3>
 <ul>
 <li>
