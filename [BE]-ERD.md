@@ -16,22 +16,34 @@
 [dbdiagram.io 링크](https://dbdiagram.io/d/6842dc26a845fcbe14aa2c82)
 
 
-- **Member** - 사용자 정보 테이블
-    - 로컬 로그인 유저
-        - local_id & password를 통한 로그인
-    - 소셜 로그인 유저
-        - social_id를 통한 로그인
-    - deleted_at을 두어 **소프트 삭제** 가능
-- **Hearit** - 오디오 콘텐츠 정보
-    - 오디오 요약 콘텐츠의 핵심 데이터 테이블
-    - short_audio_url, original_audio_rul, script_url의 정적 리소스 접근 URL로 클라이언트에서 직접 가능 → 파일 자체를 저장하기 보다 url을 저장하여 고정된 스키마 유용
-    - category_id로 콘텐츠 분류 가능
-- **Keyword & HearitKeyword** - 다대다 키워드 구조
-    - 하나의 hearit 콘텐츠가 여러 키워드를 가질 수 있도록 중간 테이블(HearitKeyword) 사용
-    - 이는 검색, 추천 시스템 등에서 키워드 기반 확장을 고려함
-- **Bookmark** - 사용자별 북마크 관리
-    - 유저가 어떤 컨텐츠를 즐겨찾기 했는지 관리
-    - member_id와 hearit_id를 통해 N:N 관계를 구현 (각 유저가 여러 콘텐츠를, 콘텐츠는 여러 유저에게 북마크 가능)
-- **Category** - 콘텐츠 분류
-    - 콘텐츠에 주제별 카테고리를 부여
-    - color_code 필드를 두어 프론트엔드의 UI 표현에 직접 활용 가능
+### Member 
+
+: 사용자 정보 테이블
+- 로컬 로그인 유저
+    - local_id & password를 통해 로그인할 수 있다.
+- 소셜 로그인 유저
+    - social_id를 통해 로그인할 수 있다.
+- deleted_at을 두어 **소프트 삭제**가 가능하다.
+
+### Hearit 
+
+: 오디오 콘텐츠 정보
+- short_audio_url, original_audio_rul, script_url의 정적 리소스 접근 URL로 클라이언트에서 직접 접근 가능하다.
+
+    -> 따라서 파일 자체를 저장하기 보다 url을 저장하도록 했다.
+- category_id로 콘텐츠 분류가 가능하다.
+
+### Keyword & HearitKeyword
+: Hearit에 대한 키워드 정보
+- 하나의 hearit 콘텐츠가 여러 키워드를 가질 수 있도록 중간 테이블(HearitKeyword)을 사용했다.
+- 검색, 추천 시스템 등에서 키워드 기반 확장을 고려했다.
+
+### Bookmark
+: 사용자별 북마크 관리
+- 유저가 어떤 컨텐츠를 즐겨찾기 했는지 관리할 수 있다.
+- member_id와 hearit_id를 통해 N:N 관계를 구현 (각 유저가 여러 콘텐츠를, 콘텐츠는 여러 유저에게 북마크 가능)
+
+### Category
+: 콘텐츠 분류
+- 콘텐츠에 주제별 카테고리를 부여할 수 있다.
+- color_code 필드를 두어 프론트엔드의 UI 표현에 직접 활용이 가능하다.
