@@ -8,7 +8,7 @@ Network | Retrofit, OkHttp
 Serialization | Kotlinx Serialization
 Async | Coroutines
 Jetpack | ViewModel, DataBinding, Notification, ViewPager2, Media3, LiveData, RecyclerView, Navigation
-ThirdParty | Lottie, Flexbox
+ThirdParty | Lottie, Flexbox, Coil
 LocalDB | RoomDB, DataStore
 Test | Junit5, Junit4, Espresso, AssertJ, MockK
 
@@ -173,6 +173,12 @@ Test | Junit5, Junit4, Espresso, AssertJ, MockK
 - Flexbox
     - 검색 화면에서 ‘오늘 추천하는 히어릿’ 부분의 키워드를 유동적으로 배치하기 위해 사용한다.
     - 다양한 길이의 키워드가 화면 크기에 맞춰 자동 줄바꿈되며, 중앙 정렬된다.
+
+- Coil
+    - Coli은 전적으로 Kotlin으로 구축되었으며 코루틴과 같은 Kotlin의 언어 기능을 광범위하게 사용한다.
+    - 비동기 작업에 Kotlin 코루틴을 활용하여 기존 콜백 방법에 비해 더 현대적인 접근 방식을 제공한다.
+    - Coli은 메서드 수와 크기가 작아 Glide보다 가볍다.
+    - 사용자 프로필 이미지를 표시하는 곳에서만 사용하기 때문에 가벼운 Coil을 사용한다.
 
 <h3>LocalDB</h3>
 <ul>
