@@ -26,8 +26,7 @@
 
 : 오디오 콘텐츠 정보
 - short_audio_url, original_audio_rul, script_url의 정적 리소스 접근 URL로 클라이언트에서 직접 접근 가능하다.
-
-    -> 따라서 파일 자체를 저장하기 보다 url을 저장하도록 했다.
+    - 따라서 파일 자체를 저장하기 보다 url을 저장하도록 했다.
 - category_id로 콘텐츠 분류가 가능하다.
 
 ### Keyword & HearitKeyword
