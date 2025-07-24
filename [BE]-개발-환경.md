@@ -37,7 +37,7 @@
 
 - 서버 부하 최소화를 위해서 정적 리소스는 S3에서 직접 오디오 파일을 서빙하게 한다.
 - 클라이언트가 S3 URL로 직접 접근하게 해서 진입 속도를 늘린다.
-- 백엔드와 파일 저장소를 분리해서 독립적으로 관리 가능하게 한다.
+- 데이터베이스와 파일 저장소를 분리해서 독립적으로 관리 가능하게 한다.
 
 ---
 
@@ -46,37 +46,34 @@
 ## 히어릿 도메인 구매
 
 - [https://내도메인.한국](https://xn--220b31d95hq8o.xn--3e0b707e/#google_vignette)에서 도메인을 구매한다.
-- 접속 URL: [http://hearit.o-r.kr/admin](http://hearit.o-r.kr/admin)으로 접속한다.
+- 도메인 : hearit.o-r.kr
+   - 접속 가능 페이지 : [http://hearit.o-r.kr/admin](http://hearit.o-r.kr/admin)
 
 ---
 
-# 3. CI/CD 자동화 구성
+# 3. CI/CD
 
-## 배포 자동화 목적
+### 목적
 
-- 수동 배포를 제거하여 배포 속도와 안정성을 확보한다.
-- Push → 테스트 → 배포 순으로 전체 과정을 자동화한다.
-- 테스트 실패 시 배포를 자동으로 중단한다.
+- 코드 병합 → 테스트 → 배포 순으로 전체 과정을 자동화하고, 생산성을 높인다.
+- 테스트 실패 시 배포를 자동으로 중단하여 안정성을 확보한다.
 
+### CI 단계 in GitHub Actions [Backend CI](https://github.com/woowacourse-teams/2025-hEARit/blob/develop-be/.github/workflows/backend-ci.yml)
 
-## [CI 단계] GitHub Actions - Backend CI
+- 목적: Pull Request에서 Test 및 Build로 코드 검증을 수행
+- 트리거: `develop-be` 브랜치로 Pull Request
+- 작업 내용: `./gradlew build` 명령어를 통해 빌드 테스트를 수행한다.
 
-- 목적: 모든 Pull Request에서 기본적인 코드 검증을 수행한다.
-- 위치: GitHub Actions (공용 런타임 환경)에서 실행한다.
-- 트리거: `develop-be` 브랜치로 Pull Request가 발생할 때 작동한다.
-- 작업 내용: `./gradlew build` 명령어를 통해 빌드 테스트를 수행한다.
+### CD 단계 in GitHub Actions, EC2 [Backend CD to EC2](https://github.com/woowacourse-teams/2025-hEARit/blob/develop-be/.github/workflows/backend-cd.yml)
 
+- 목적: develop-be에 merge된 코드를 EC2 서버에 자동 배포 및 실행
+- 트리거: `develop-be` 브랜치로 Push
+- 작업 내용: GitHub Actions 서버에서 Build 후 EC2 (self-hosted runner) 에서 파일 다운로드 및 스크립트 실행
 
-## 2 [CD 단계] GitHub Actions - Backend CD to EC2
+**세부 CD 흐름**
 
-- **목적**: 테스트를 통과한 코드를 EC2 서버에 자동 배포한다.
-- **트리거**: `develop-be` 브랜치로 Push가 발생할 때 작동한다.
-- **작업 위치**: GitHub Actions 서버 → EC2 (self-hosted runner)
-
-## 전체 작업 흐름
-
-1. Gradle `bootJar` 명령어로 `.jar` 파일을 생성한다.
-2. 생성된 `.jar` 파일을 GitHub Actions artifact로 업로드한다.
-3. EC2 인스턴스에 등록된 **self-hosted runner**가 지정된 작업을 직접 수행한다.
-4. EC2에서 업로드된 artifact를 다운로드하여 `.jar` 파일을 수신한다.
-5. 배포 스크립트를 실행하여 기존 애플리케이션을 종료하고 새로운 `.jar` 파일을 실행한다.
+1. Gradle `bootJar` 명령어로 `.jar` 파일을 빌드한다.
+2. 빌드된 `.jar` 파일을 GitHub Actions의 artifact로 업로드한다.
+3. EC2 인스턴스에 등록된 self-hosted runner는 Github Actions에 지속적으로 polling 요청을 하여 대기중인 job이 있는지 확인하고, 작업이 할당되면 수행한다.
+4. self-hosted runner는 Github Action에 업로드된 `.jar` 파일을 다운로드한다.
+5. 배포 스크립트를 실행하여 기존 애플리케이션을 종료하고 새로운 `.jar` 파일을 실행한다.
