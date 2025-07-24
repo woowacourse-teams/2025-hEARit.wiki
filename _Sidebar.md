@@ -14,7 +14,9 @@
 
 * [[AN] 기술 스택](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 * [[AN] 코드 컨벤션](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
-* [[AN] AndroidSDK 버전 선택](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-Android-SDK-%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D)
+* [[AN] AndroidSDK 버전 선택](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-Android-SDK-%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D)  
+* [[AN] 테스트 전략
+](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A0%84%EB%9E%B5)
 
 ## 🧠 Backend
 
