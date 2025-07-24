@@ -1,1 +1,37 @@
-.
+
+
+
+## ERD 설계 이유 및 구조 설명
+
+이번 프로젝트의 ERD는 오디오 컨텐츠(hearit)을 중심으로, 회원(member), 카테고리(category), 키워드(keyword), 북마크(bookmark) 등과의 관계를 정규화된 형태로 설계했다.
+
+> 관계형 데이터베이스 장점을 활용하여 데이터 무결성과 확장성을 고려하여
+> 
+> 
+> **최대한 중복을 줄이는 테이블 구조를 설계**
+> 
+
+<img width="853" height="431" alt="스크린샷 2025-07-24 오후 7 50 52" src="https://github.com/user-attachments/assets/36583bf9-ef57-46ac-9575-7e6d881cf8db" />
+
+[dbdiagram.io 링크](https://dbdiagram.io/d/6842dc26a845fcbe14aa2c82)
+
+
+- **Member** - 사용자 정보 테이블
+    - 로컬 로그인 유저
+        - local_id & password를 통한 로그인
+    - 소셜 로그인 유저
+        - social_id를 통한 로그인
+    - deleted_at을 두어 **소프트 삭제** 가능
+- **Hearit** - 오디오 콘텐츠 정보
+    - 오디오 요약 콘텐츠의 핵심 데이터 테이블
+    - short_audio_url, original_audio_rul, script_url의 정적 리소스 접근 URL로 클라이언트에서 직접 가능 → 파일 자체를 저장하기 보다 url을 저장하여 고정된 스키마 유용
+    - category_id로 콘텐츠 분류 가능
+- **Keyword & HearitKeyword** - 다대다 키워드 구조
+    - 하나의 hearit 콘텐츠가 여러 키워드를 가질 수 있도록 중간 테이블(HearitKeyword) 사용
+    - 이는 검색, 추천 시스템 등에서 키워드 기반 확장을 고려함
+- **Bookmark** - 사용자별 북마크 관리
+    - 유저가 어떤 컨텐츠를 즐겨찾기 했는지 관리
+    - member_id와 hearit_id를 통해 N:N 관계를 구현 (각 유저가 여러 콘텐츠를, 콘텐츠는 여러 유저에게 북마크 가능)
+- **Category** - 콘텐츠 분류
+    - 콘텐츠에 주제별 카테고리를 부여
+    - color_code 필드를 두어 프론트엔드의 UI 표현에 직접 활용 가능
