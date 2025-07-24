@@ -27,6 +27,7 @@
 : 오디오 콘텐츠 정보
 - short_audio_url, original_audio_rul, script_url의 정적 리소스 접근 URL로 클라이언트에서 직접 접근 가능하다.
     - 따라서 파일 자체를 저장하기 보다 url을 저장하도록 했다.
+    - url은 고정된 길이이므로 스키마 설계의 고정에도 유용하다.
 - category_id로 콘텐츠 분류가 가능하다.
 
 ### Keyword & HearitKeyword
@@ -36,7 +37,7 @@
 
 ### Bookmark
 : 사용자별 북마크 관리
-- 유저가 어떤 컨텐츠를 즐겨찾기 했는지 관리할 수 있다.
+- 유저가 어떤 컨텐츠를 북마크 했는지 관리할 수 있다.
 - member_id와 hearit_id를 통해 N:N 관계를 구현 (각 유저가 여러 콘텐츠를, 콘텐츠는 여러 유저에게 북마크 가능)
 
 ### Category
