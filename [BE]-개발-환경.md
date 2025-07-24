@@ -41,41 +41,39 @@
 
 ---
 
-## 2. 개발 서버에 서비스 띄우기
+# 2. 개발 서버에 서비스 띄우기
 
-### 히어릿 도메인 구매
+## 히어릿 도메인 구매
 
 - [https://내도메인.한국](https://xn--220b31d95hq8o.xn--3e0b707e/#google_vignette)에서 도메인을 구매한다.
 - 접속 URL: [http://hearit.o-r.kr/admin](http://hearit.o-r.kr/admin)으로 접속한다.
 
 ---
 
-## 3. CI/CD 자동화 구성
+# 3. CI/CD 자동화 구성
 
-### 배포 자동화 목적
+## 배포 자동화 목적
 
 - 수동 배포를 제거하여 배포 속도와 안정성을 확보한다.
 - Push → 테스트 → 배포 순으로 전체 과정을 자동화한다.
 - 테스트 실패 시 배포를 자동으로 중단한다.
 
----
 
-### [CI 단계] GitHub Actions - Backend CI
+## [CI 단계] GitHub Actions - Backend CI
 
 - 목적: 모든 Pull Request에서 기본적인 코드 검증을 수행한다.
 - 위치: GitHub Actions (공용 런타임 환경)에서 실행한다.
 - 트리거: `develop-be` 브랜치로 Pull Request가 발생할 때 작동한다.
 - 작업 내용: `./gradlew build` 명령어를 통해 빌드 테스트를 수행한다.
 
----
 
-### 2️⃣ [CD 단계] GitHub Actions - Backend CD to EC2
+## 2 [CD 단계] GitHub Actions - Backend CD to EC2
 
 - **목적**: 테스트를 통과한 코드를 EC2 서버에 자동 배포한다.
 - **트리거**: `develop-be` 브랜치로 Push가 발생할 때 작동한다.
 - **작업 위치**: GitHub Actions 서버 → EC2 (self-hosted runner)
 
-#### 💻 전체 작업 흐름
+## 전체 작업 흐름
 
 1. Gradle `bootJar` 명령어로 `.jar` 파일을 생성한다.
 2. 생성된 `.jar` 파일을 GitHub Actions artifact로 업로드한다.
