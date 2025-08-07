@@ -17,6 +17,7 @@
 * [[AN] AndroidSDK 버전 선택](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-Android-SDK-%EB%B2%84%EC%A0%84-%EC%84%A0%ED%83%9D)  
 * [[AN] 테스트 전략
 ](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A0%84%EB%9E%B5)
+* [[AN] 로깅 전략, 외부 모니터링 도구 연동](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BAN%5D-%EB%A1%9C%EA%B9%85-%EC%A0%84%EB%9E%B5,-%EC%99%B8%EB%B6%80-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EB%8F%84%EA%B5%AC-%EC%97%B0%EB%8F%99)
 
 ## 🧠 Backend
 
