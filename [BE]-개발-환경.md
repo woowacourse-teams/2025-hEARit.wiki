@@ -47,13 +47,13 @@
 - 코드 병합 → 테스트 → 배포 순으로 전체 과정을 자동화하고, 생산성을 높인다.
 - 테스트 실패 시 배포를 자동으로 중단하여 안정성을 확보한다.
 
-### CI 단계 in GitHub Actions [Backend CI](https://github.com/woowacourse-teams/2025-hEARit/blob/develop-be/.github/workflows/backend-ci.yml)
+### CI 단계 in GitHub Actions [Backend CI](https://github.com/woowacourse-teams/2025-hEARit/blob/develop-be/.github/workflows/backend-prod-ci.yml)
 
 - 목적: Pull Request에서 Test 및 Build로 코드 검증을 수행
 - 트리거: `develop-be` 브랜치로 Pull Request
 - 작업 내용: `./gradlew build` 명령어를 통해 빌드 테스트를 수행한다.
 
-### CD 단계 in GitHub Actions, EC2 [Backend CD to EC2](https://github.com/woowacourse-teams/2025-hEARit/blob/develop-be/.github/workflows/backend-cd.yml)
+### CD 단계 in GitHub Actions, EC2 [Backend CD to EC2](https://github.com/woowacourse-teams/2025-hEARit/blob/develop-be/.github/workflows/backend-prod-cd.yml)
 
 - 목적: develop-be에 merge된 코드를 EC2 서버에 자동 배포 및 실행
 - 트리거: `develop-be` 브랜치로 Push
