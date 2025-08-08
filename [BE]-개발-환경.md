@@ -68,6 +68,6 @@
 5. 배포 스크립트를 실행하여 기존 애플리케이션을 종료하고 새로운 `.jar` 파일을 실행한다.
 
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/863de6fd-fc09-4bd5-8ef1-e633d548c099" width="600"/>
+  <img src="https://github.com/user-attachments/assets/863de6fd-fc09-4bd5-8ef1-e633d548c099" width="1000"/>
 </div>
 
