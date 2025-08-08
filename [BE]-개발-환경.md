@@ -67,5 +67,7 @@
 4. self-hosted runner는 Github Action에 업로드된 `.jar` 파일을 다운로드한다.
 5. 배포 스크립트를 실행하여 기존 애플리케이션을 종료하고 새로운 `.jar` 파일을 실행한다.
 
-<img width="6856" height="3837" alt="backend_ci:cd" src="https://github.com/user-attachments/assets/863de6fd-fc09-4bd5-8ef1-e633d548c099" />
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/863de6fd-fc09-4bd5-8ef1-e633d548c099" width="600"/>
+</div>
 
