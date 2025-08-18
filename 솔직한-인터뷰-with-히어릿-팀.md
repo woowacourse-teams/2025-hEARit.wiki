@@ -4,7 +4,9 @@
 
 *이 글은 히어릿 팀원들이 7주차 동안 직접 경험하고 느낀 프로젝트 에피소드와 생각을 질문 형식으로 풀어낸, 인터뷰 형식의 글입니다.*
 
-<img src="https://github.com/user-attachments/assets/ec3415f5-9bc7-4e86-ad26-d732711332a0" width="400">
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/ec3415f5-9bc7-4e86-ad26-d732711332a0" width="400">
+</div>
 
 ---
 
