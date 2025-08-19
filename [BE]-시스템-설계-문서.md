@@ -1,5 +1,6 @@
 ## Backend 시스템 아키텍처
 
+<img width="4384" height="2938" alt="image" src="https://github.com/user-attachments/assets/f6234e88-110e-4ec5-98b4-1e9cc26fbc2a" />
 
 
 ## ERD 설계 이유 및 구조 설명
@@ -9,7 +10,8 @@
 > 관계형 데이터베이스 장점을 활용하여 데이터 무결성과 확장성을 고려하여 **최대한 중복을 줄이는 테이블 구조를 설계**
 > 
 
-<img width="853" height="431" alt="스크린샷 2025-07-24 오후 7 50 52" src="https://github.com/user-attachments/assets/36583bf9-ef57-46ac-9575-7e6d881cf8db" />
+<img width="971" height="465" alt="스크린샷 2025-08-19 18 17 30" src="https://github.com/user-attachments/assets/3c3a2f3e-a900-4148-97b0-a9de3c422044" />
+
 
 [dbdiagram.io 링크](https://dbdiagram.io/d/6842dc26a845fcbe14aa2c82)
 
