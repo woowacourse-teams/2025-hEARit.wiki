@@ -1,7 +1,7 @@
 ## Backend 시스템 아키텍처
 
 <div align="center">
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/f6234e88-110e-4ec5-98b4-1e9cc26fbc2a" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/7fbfa8d2-0231-4b82-b324-90605579bc45" />
 </div>
 
 ## ERD 설계 이유 및 구조 설명
