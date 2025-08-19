@@ -1,7 +1,7 @@
 ## Backend 시스템 아키텍처
 
 <div align="center">
-<img width="4384" height="2938" alt="image" src="https://github.com/user-attachments/assets/f6234e88-110e-4ec5-98b4-1e9cc26fbc2a" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/f6234e88-110e-4ec5-98b4-1e9cc26fbc2a" />
 </div>
 
 ## ERD 설계 이유 및 구조 설명
@@ -12,7 +12,7 @@
 > 
 
 <div align="center">
-<img width="971" height="465" alt="스크린샷 2025-08-19 18 17 30" src="https://github.com/user-attachments/assets/3c3a2f3e-a900-4148-97b0-a9de3c422044" />
+<img width="800" alt="스크린샷 2025-08-19 18 17 30" src="https://github.com/user-attachments/assets/3c3a2f3e-a900-4148-97b0-a9de3c422044" />
 </div>
 
 [dbdiagram.io 링크](https://dbdiagram.io/d/6842dc26a845fcbe14aa2c82)
