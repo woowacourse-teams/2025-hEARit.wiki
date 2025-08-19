@@ -25,5 +25,5 @@
 * [[BE] 기술 스택](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BBE%5D-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 * [[BE] 코드 컨벤션](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BBE%5D-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 * [[BE] 개발 환경](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BBE%5D-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
-* [[BE] ERD](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BBE%5D-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
+* [[BE] 시스템 설계 문서](https://github.com/woowacourse-teams/2025-hEARit/wiki/%5BBE%5D-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
 
