@@ -4,6 +4,18 @@
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/7fbfa8d2-0231-4b82-b324-90605579bc45" />
 </div>
 
+### 인프라 아키텍처
+
+<div align="center">
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/92b5f744-8fed-4c97-9d3b-33ea47c25b51" />
+</div>
+
+### CI/CD Flow
+
+<div align="center">
+
+</div>
+
 ## ERD 설계 이유 및 구조 설명
 
 이번 프로젝트의 ERD는 오디오 컨텐츠(hearit)을 중심으로, 회원(member), 카테고리(category), 키워드(keyword), 북마크(bookmark) 등과의 관계를 정규화된 형태로 설계했다.
