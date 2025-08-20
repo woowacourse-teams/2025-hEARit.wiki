@@ -7,13 +7,13 @@
 ### 인프라 아키텍처
 
 <div align="center">
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/92b5f744-8fed-4c97-9d3b-33ea47c25b51" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0f9eb8b0-8425-47b9-a903-9ce3e015adf1" />
 </div>
 
 ### CI/CD Flow
 
 <div align="center">
-<img width="1000" height="1439" alt="image" src="https://github.com/user-attachments/assets/93f3c3be-de30-4097-acb7-b5cbc8e39b0a" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0f9eb8b0-8425-47b9-a903-9ce3e015adf1" />
 </div>
 
 ## ERD 설계 이유 및 구조 설명
