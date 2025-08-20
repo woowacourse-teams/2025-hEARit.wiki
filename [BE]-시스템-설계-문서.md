@@ -13,8 +13,7 @@
 ### CI/CD Flow
 
 <div align="center">
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/85848213-d4db-4115-a5ec-a13286d8865b" />
-
+<img width="1000" height="1439" alt="image" src="https://github.com/user-attachments/assets/93f3c3be-de30-4097-acb7-b5cbc8e39b0a" />
 </div>
 
 ## ERD 설계 이유 및 구조 설명
