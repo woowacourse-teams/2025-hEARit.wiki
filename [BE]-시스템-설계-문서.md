@@ -7,7 +7,7 @@
 ### 인프라 아키텍처
 
 <div align="center">
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/a2f4dc0e-665f-4b78-9bce-e04ee3b6f8af" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/6981ca92-cfed-41df-b6a5-39554b9efdd5" />
 </div>
 
 ### CI/CD Flow
