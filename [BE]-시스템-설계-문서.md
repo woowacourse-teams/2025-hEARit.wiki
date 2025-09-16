@@ -1,7 +1,7 @@
 ## Backend 시스템 아키텍처
 
 <div align="center">
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/83d2b438-4d12-48e0-a417-8337bd49b866" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5be0e152-70f6-4f8c-be24-15e5aa90dc89" />
 </div>
 
 ### 인프라 아키텍처
