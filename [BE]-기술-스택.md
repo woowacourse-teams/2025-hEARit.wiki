@@ -5,12 +5,14 @@
 Language | Java 21
 Framework / Library | Spring Boot 3.5.3, Spring Security, JPA, JWT, Lombok
 Database | MySQL, H2
-Infra | AWS EC2, S3, Docker
+Infra | AWS EC2, S3, Docker, Nginx
 Build Tool | Gradle
-Test | JUnit 5, AssertJ, RestAssured, MockMvc
+CI/CD | GitHub Actions(Self-hosted Runner)
+Test | JUnit 5, AssertJ, RestAssured, MockMvc, Mockito
 Logging | Log4j2, Promtail
 Document | Swagger, Spring REST Docs
-Monitoring / Observability | Grafana, Prometheus, Loki, Tempo
+Monitoring / Observability | Grafana, Prometheus, Loki, Tempo, Node Exporter, Mysqld Exporter
+Security / Auth | JWT, HTTPS
 
 ## 1. Language
 
