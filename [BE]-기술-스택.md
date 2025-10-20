@@ -1,3 +1,17 @@
+## 기술 스택 선택
+
+구분 | 사용 기술
+-- | --
+Language | Java 21
+Framework / Library | Spring Boot 3.5.3, Spring Security, JPA, JWT, Lombok
+Database | MySQL, H2
+Infra | AWS EC2, S3, Docker
+Build Tool | Gradle
+Test | JUnit 5, AssertJ, RestAssured, MockMvc
+Logging | Log4j2, Promtail
+Document | Swagger, Spring REST Docs
+Monitoring / Observability | Grafana, Prometheus, Loki, Tempo
+
 ## 1. Language
 
 ### JAVA 21
