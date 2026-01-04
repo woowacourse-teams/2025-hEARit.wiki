@@ -1,13 +1,13 @@
 ## Backend 시스템 아키텍처
 
 <div align="center">
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5be0e152-70f6-4f8c-be24-15e5aa90dc89" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/c31cb568-c0b0-4a0c-9216-14868c119bcc" />
 </div>
 
-### 인프라 아키텍처
+### 모니터링 시스템 아키텍처
 
 <div align="center">
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/6981ca92-cfed-41df-b6a5-39554b9efdd5" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/08526b9e-01d3-43f3-8a6e-56d9a9b6c794" />
 </div>
 
 ### CI/CD Flow
