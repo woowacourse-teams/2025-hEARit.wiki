@@ -3,7 +3,6 @@
 * [서비스 소개](https://github.com/woowacourse-teams/2025-hEARit/wiki)
 * [사용자 스토리](https://github.com/woowacourse-teams/2025-hEARit/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%8A%A4%ED%86%A0%EB%A6%AC)
 * [기능 리스트](https://github.com/woowacourse-teams/2025-hEARit/wiki/%EA%B8%B0%EB%8A%A5-%EB%A6%AC%EC%8A%A4%ED%8A%B8)
-* [배포 매핑 기록](https://github.com/woowacourse-teams/2025-hEARit/wiki/%EB%B0%B0%ED%8F%AC-%EB%B2%84%EC%A0%84-%EB%A7%A4%ED%95%91-%EA%B8%B0%EB%A1%9D)
 * [인터뷰 with 히어릿팀](https://github.com/woowacourse-teams/2025-hEARit/wiki/%EC%86%94%EC%A7%81%ED%95%9C-%EC%9D%B8%ED%84%B0%EB%B7%B0-with-%ED%9E%88%EC%96%B4%EB%A6%BF-%ED%8C%80)
 ## 📌 공통
 
